@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дневник Будущего — Эхо Поколений</title>
+    <meta name="description" content="Личный дневник с ИИ-поддержкой и семейный архив воспоминаний. Оставляйте след для своих потомков сквозь поколения.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== КОСМИЧЕСКИЙ ФОН ===== -->
+<div class="bg-cosmos">
+    <div class="bg-stars" id="bg-stars"></div>
+    <div class="bg-nebula n1"></div>
+    <div class="bg-nebula n2"></div>
+    <div class="bg-nebula n3"></div>
+</div>
+
+<!-- ===== ЭКРАН БЛОКИРОВКИ (PIN) ===== -->
+<div id="lock-screen" class="lock-screen">
+    <div class="lock-content">
+        <div class="lock-logo">
+            <i class="fa-solid fa-hourglass-half"></i>
+        </div>
+        <h1 class="lock-title">Эхо Поколений</h1>
+        <p class="lock-subtitle">Личный дневник и семейный архив памяти</p>
+
+        <div class="pin-dots">
+            <span class="pin-dot" id="dot-0"></span>
+            <span class="pin-dot" id="dot-1"></span>
+            <span class="pin-dot" id="dot-2"></span>
+            <span class="pin-dot" id="dot-3"></span>
+        </div>
+
+        <div class="pin-error hidden" id="pin-error">Неверный код. Попробуйте снова</div>
+
+        <div class="pin-keyboard">
+            <button class="pin-key" data-num="1">1</button>
+            <button class="pin-key" data-num="2">2</button>
+            <button class="pin-key" data-num="3">3</button>
+            <button class="pin-key" data-num="4">4</button>
+            <button class="pin-key" data-num="5">5</button>
+            <button class="pin-key" data-num="6">6</button>
+            <button class="pin-key" data-num="7">7</button>
+            <button class="pin-key" data-num="8">8</button>
+            <button class="pin-key" data-num="9">9</button>
+            <button class="pin-key pin-key-empty"></button>
+            <button class="pin-key" data-num="0">0</button>
+            <button class="pin-key pin-key-del" id="pin-del"><i class="fa-solid fa-delete-left"></i></button>
+        </div>
+
+        <p class="pin-hint">Код по умолчанию: <strong>1234</strong></p>
+    </div>
+</div>
+
+<!-- ===== ГЛАВНЫЙ ЭКРАН (LANDING / HOME) ===== -->
+<div id="home-screen" class="screen hidden">
+    <!-- Навигация -->
+    <nav class="main-nav">
+        <div class="nav-logo">
+            <i class="fa-solid fa-hourglass-half"></i>
+            <span>Эхо Поколений</span>
+        </div>
+        <div class="nav-tabs">
+            <button class="nav-tab" id="btn-nav-home" data-screen="home-screen">
+                <i class="fa-solid fa-house-chimney"></i> Главная
+            </button>
+            <button class="nav-tab" id="btn-nav-diary" data-screen="diary-screen">
+                <i class="fa-solid fa-book-open"></i> Мой Дневник
+            </button>
+            <button class="nav-tab" id="btn-nav-echo" data-screen="echo-screen">
+                <i class="fa-solid fa-users"></i> Семейное Эхо
+            </button>
+        </div>
+        <button class="btn-lock" id="btn-lock-app" title="Заблокировать">
+            <i class="fa-solid fa-lock"></i>
+        </button>
+    </nav>
+
+    <!-- Главный экран с деревом -->
+    <div class="home-content">
+
+        <!-- Заголовок -->
+        <div class="home-hero">
+            <h1 class="home-title">Каждый человек заслуживает<br>быть <span class="text-gold">помнимым</span></h1>
+            <p class="home-desc">Ваши мысли, переживания и мудрость — бесценный дар будущим поколениям. Начните вести дневник сегодня, и пусть ваши правнуки услышат ваш голос сквозь столетия.</p>
+            <div class="home-cta-row">
+                <button class="btn btn-primary btn-large" onclick="goToScreen('diary-screen')">
+                    <i class="fa-solid fa-feather"></i> Открыть дневник
+                </button>
+                <button class="btn btn-secondary btn-large" onclick="goToScreen('echo-screen')">
+                    <i class="fa-solid fa-users"></i> Семейное Эхо
+                </button>
+            </div>
+        </div>
+
+        <!-- Дерево поколений SVG -->
+        <div class="tree-scene">
+            <div class="tree-container">
+                <svg id="family-tree-svg" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg" class="tree-svg">
+
+                    <!-- Корни дерева (снизу) -->
+                    <g class="tree-roots">
+                        <!-- Центральный ствол -->
+                        <path d="M450 680 Q450 640 450 600" stroke="url(#rootGrad)" stroke-width="22" fill="none" stroke-linecap="round"/>
+
+                        <!-- Главные корни -->
+                        <path d="M450 650 Q420 670 360 690" stroke="url(#rootGrad)" stroke-width="12" fill="none" stroke-linecap="round" class="root-anim"/>
+                        <path d="M450 650 Q480 670 540 690" stroke="url(#rootGrad)" stroke-width="12" fill="none" stroke-linecap="round" class="root-anim"/>
+                        <path d="M450 660 Q390 680 300 700" stroke="url(#rootGrad)" stroke-width="8" fill="none" stroke-linecap="round" class="root-anim"/>
+                        <path d="M450 660 Q510 680 600 700" stroke="url(#rootGrad)" stroke-width="8" fill="none" stroke-linecap="round" class="root-anim"/>
+                        <path d="M360 690 Q330 695 290 688" stroke="url(#rootGrad)" stroke-width="5" fill="none" stroke-linecap="round" class="root-anim"/>
+                        <path d="M540 690 Q570 695 610 688" stroke="url(#rootGrad)" stroke-width="5" fill="none" stroke-linecap="round" class="root-anim"/>
+                        <path d="M360 690 Q340 700 310 710" stroke="url(#rootGrad)" stroke-width="4" fill="none" stroke-linecap="round" class="root-anim"/>
+                        <path d="M540 690 Q560 700 590 710" stroke="url(#rootGrad)" stroke-width="4" fill="none" stroke-linecap="round" class="root-anim"/>
+                        <!-- Мелкие корни -->
+                        <path d="M300 700 Q270 705 240 700" stroke="url(#rootGrad)" stroke-width="3" fill="none" stroke-linecap="round" class="root-anim" opacity="0.7"/>
+                        <path d="M600 700 Q630 705 660 700" stroke="url(#rootGrad)" stroke-width="3" fill="none" stroke-linecap="round" class="root-anim" opacity="0.7"/>
+                    </g>
+
+                    <!-- Ствол дерева -->
+                    <g class="tree-trunk">
+                        <path d="M450 600 Q445 550 440 490 Q438 440 442 390 Q446 330 448 280" stroke="url(#trunkGrad)" stroke-width="28" fill="none" stroke-linecap="round" class="trunk-anim"/>
+                        <path d="M450 600 Q455 550 460 490 Q462 440 458 390 Q454 330 452 280" stroke="url(#trunkGrad2)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.4"/>
+                    </g>
+
+                    <!-- Ветви (ведут к узлам) -->
+                    <g class="tree-branches" opacity="0.85">
+                        <!-- Ветвь к прадеду (верхняя левая) -->
+                        <path id="branch-great-grandfather" d="M448 290 Q380 260 270 220" stroke="url(#branchGrad)" stroke-width="10" fill="none" stroke-linecap="round" class="branch-anim"/>
+                        <!-- Ветвь к прабабушке (верхняя правая) -->
+                        <path id="branch-great-grandmother" d="M448 290 Q520 260 630 220" stroke="url(#branchGrad)" stroke-width="10" fill="none" stroke-linecap="round" class="branch-anim"/>
+
+                        <!-- Ветвь к дедушке (левая средняя) -->
+                        <path id="branch-grandfather" d="M445 380 Q380 360 280 340" stroke="url(#branchGrad)" stroke-width="8" fill="none" stroke-linecap="round" class="branch-anim"/>
+                        <!-- Ветвь к бабушке (правая средняя) -->
+                        <path id="branch-grandmother" d="M448 380 Q520 360 620 340" stroke="url(#branchGrad)" stroke-width="8" fill="none" stroke-linecap="round" class="branch-anim"/>
+
+                        <!-- Ветви к родителям -->
+                        <path id="branch-father" d="M445 470 Q390 460 300 450" stroke="url(#branchGrad)" stroke-width="7" fill="none" stroke-linecap="round" class="branch-anim"/>
+                        <path id="branch-mother" d="M448 470 Q510 460 600 450" stroke="url(#branchGrad)" stroke-width="7" fill="none" stroke-linecap="round" class="branch-anim"/>
+
+                        <!-- Листья и мелкие ветки на конах больших ветвей -->
+                        <path d="M270 220 Q250 205 225 215" stroke="url(#leafGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <path d="M270 220 Q265 200 255 185" stroke="url(#leafGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <path d="M630 220 Q650 205 675 215" stroke="url(#leafGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <path d="M630 220 Q635 200 645 185" stroke="url(#leafGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Свечение частицы/энергия по ветвям (анимации SVG) -->
+                    <g class="particles">
+                        <circle r="4" fill="#f5c453" opacity="0.9">
+                            <animateMotion dur="4s" repeatCount="indefinite" path="M450 600 Q445 550 440 490 Q438 440 442 390 Q380 360 280 340"/>
+                        </circle>
+                        <circle r="3" fill="#a78bfa" opacity="0.8">
+                            <animateMotion dur="5.5s" repeatCount="indefinite" begin="1.5s" path="M450 600 Q445 550 440 490 Q438 440 442 390 Q446 330 448 290 Q380 260 270 220"/>
+                        </circle>
+                        <circle r="3" fill="#f472b6" opacity="0.8">
+                            <animateMotion dur="4.5s" repeatCount="indefinite" begin="0.8s" path="M450 600 Q455 550 460 490 Q462 440 458 390 Q510 360 620 340"/>
+                        </circle>
+                    </g>
+
+                    <!-- Узлы (кружки) на ветвях -->
+                    <!-- Прадед Иван -->
+                    <g class="tree-node-group" id="tnode-great-grandfather" onclick="highlightAncestor('great-grandfather')" style="cursor:pointer">
+                        <circle cx="270" cy="220" r="38" fill="url(#nodeGrad1)" class="node-circle" stroke="rgba(245,196,83,0.5)" stroke-width="2"/>
+                        <circle cx="270" cy="220" r="38" fill="transparent" class="node-pulse"/>
+                        <text x="270" y="215" text-anchor="middle" font-family="Outfit" font-size="10" fill="rgba(255,255,255,0.6)">прадед</text>
+                        <text x="270" y="228" text-anchor="middle" font-family="Playfair Display" font-size="13" fill="#f5c453" font-weight="600">Иван</text>
+                        <text x="270" y="242" text-anchor="middle" font-family="Outfit" font-size="9" fill="rgba(255,255,255,0.4)">1920–1995</text>
+                    </g>
+
+                    <!-- Прабабушка Мария -->
+                    <g class="tree-node-group" id="tnode-great-grandmother" onclick="highlightAncestor('great-grandmother')" style="cursor:pointer">
+                        <circle cx="630" cy="220" r="38" fill="url(#nodeGrad2)" class="node-circle" stroke="rgba(244,114,182,0.5)" stroke-width="2"/>
+                        <circle cx="630" cy="220" r="38" fill="transparent" class="node-pulse"/>
+                        <text x="630" y="215" text-anchor="middle" font-family="Outfit" font-size="10" fill="rgba(255,255,255,0.6)">прабабушка</text>
+                        <text x="630" y="228" text-anchor="middle" font-family="Playfair Display" font-size="13" fill="#f472b6" font-weight="600">Мария</text>
+                        <text x="630" y="242" text-anchor="middle" font-family="Outfit" font-size="9" fill="rgba(255,255,255,0.4)">1924–2001</text>
+                    </g>
+
+                    <!-- Дед Михаил -->
+                    <g class="tree-node-group" id="tnode-grandfather" onclick="highlightAncestor('grandfather')" style="cursor:pointer">
+                        <circle cx="280" cy="340" r="35" fill="url(#nodeGrad1)" class="node-circle" stroke="rgba(245,196,83,0.4)" stroke-width="2"/>
+                        <text x="280" y="335" text-anchor="middle" font-family="Outfit" font-size="10" fill="rgba(255,255,255,0.6)">дедушка</text>
+                        <text x="280" y="348" text-anchor="middle" font-family="Playfair Display" font-size="13" fill="#f5c453" font-weight="600">Михаил</text>
+                        <text x="280" y="362" text-anchor="middle" font-family="Outfit" font-size="9" fill="rgba(255,255,255,0.4)">род. 1946</text>
+                    </g>
+
+                    <!-- Бабушка Анна -->
+                    <g class="tree-node-group" id="tnode-grandmother" onclick="highlightAncestor('grandmother')" style="cursor:pointer">
+                        <circle cx="620" cy="340" r="35" fill="url(#nodeGrad2)" class="node-circle" stroke="rgba(244,114,182,0.4)" stroke-width="2"/>
+                        <text x="620" y="335" text-anchor="middle" font-family="Outfit" font-size="10" fill="rgba(255,255,255,0.6)">бабушка</text>
+                        <text x="620" y="348" text-anchor="middle" font-family="Playfair Display" font-size="13" fill="#f472b6" font-weight="600">Анна</text>
+                        <text x="620" y="362" text-anchor="middle" font-family="Outfit" font-size="9" fill="rgba(255,255,255,0.4)">1948–2018</text>
+                    </g>
+
+                    <!-- Отец Дмитрий -->
+                    <g class="tree-node-group" id="tnode-father" onclick="highlightAncestor('father')" style="cursor:pointer">
+                        <circle cx="300" cy="450" r="33" fill="url(#nodeGrad3)" class="node-circle" stroke="rgba(139,92,246,0.5)" stroke-width="2"/>
+                        <text x="300" y="445" text-anchor="middle" font-family="Outfit" font-size="10" fill="rgba(255,255,255,0.6)">отец</text>
+                        <text x="300" y="458" text-anchor="middle" font-family="Playfair Display" font-size="13" fill="#a78bfa" font-weight="600">Дмитрий</text>
+                        <text x="300" y="472" text-anchor="middle" font-family="Outfit" font-size="9" fill="rgba(255,255,255,0.4)">род. 1971</text>
+                    </g>
+
+                    <!-- Мать Елена -->
+                    <g class="tree-node-group" id="tnode-mother" onclick="highlightAncestor('mother')" style="cursor:pointer">
+                        <circle cx="600" cy="450" r="33" fill="url(#nodeGrad2)" class="node-circle" stroke="rgba(244,114,182,0.5)" stroke-width="2"/>
+                        <text x="600" y="445" text-anchor="middle" font-family="Outfit" font-size="10" fill="rgba(255,255,255,0.6)">мать</text>
+                        <text x="600" y="458" text-anchor="middle" font-family="Playfair Display" font-size="13" fill="#f472b6" font-weight="600">Елена</text>
+                        <text x="600" y="472" text-anchor="middle" font-family="Outfit" font-size="9" fill="rgba(255,255,255,0.4)">род. 1974</text>
+                    </g>
+
+                    <!-- Я (центральный узел — на стволе) -->
+                    <g class="tree-node-group active-node" id="tnode-self">
+                        <circle cx="450" cy="570" r="44" fill="url(#selfGrad)" class="node-circle self-glow" stroke="rgba(251,191,36,0.8)" stroke-width="3"/>
+                        <circle cx="450" cy="570" r="52" fill="transparent" stroke="rgba(251,191,36,0.2)" stroke-width="2" class="self-pulse-ring"/>
+                        <text x="450" y="563" text-anchor="middle" font-family="Outfit" font-size="10" fill="rgba(255,255,255,0.7)">это — вы</text>
+                        <text x="450" y="578" text-anchor="middle" font-family="Playfair Display" font-size="15" fill="#fbbf24" font-weight="700">Алексей</text>
+                        <text x="450" y="594" text-anchor="middle" font-family="Outfit" font-size="9" fill="rgba(255,255,255,0.5)">2001 – ?</text>
+                    </g>
+
+                    <!-- Определения градиентов SVG -->
+                    <defs>
+                        <linearGradient id="rootGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#3b1f0a;stop-opacity:1"/>
+                            <stop offset="100%" style="stop-color:#6b3a1f;stop-opacity:1"/>
+                        </linearGradient>
+                        <linearGradient id="trunkGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                            <stop offset="0%" style="stop-color:#4a2010;stop-opacity:1"/>
+                            <stop offset="50%" style="stop-color:#7c3d1e;stop-opacity:1"/>
+                            <stop offset="100%" style="stop-color:#5c2e10;stop-opacity:1"/>
+                        </linearGradient>
+                        <linearGradient id="trunkGrad2" x1="0%" y1="100%" x2="0%" y2="0%">
+                            <stop offset="0%" style="stop-color:#f5c453;stop-opacity:0"/>
+                            <stop offset="50%" style="stop-color:#f5c453;stop-opacity:0.3"/>
+                            <stop offset="100%" style="stop-color:#f5c453;stop-opacity:0"/>
+                        </linearGradient>
+                        <linearGradient id="branchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#6b3a1f;stop-opacity:1"/>
+                            <stop offset="100%" style="stop-color:#4a2010;stop-opacity:0.6"/>
+                        </linearGradient>
+                        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#2d6a2d;stop-opacity:0.9"/>
+                            <stop offset="100%" style="stop-color:#1a4d1a;stop-opacity:0.5"/>
+                        </linearGradient>
+                        <radialGradient id="nodeGrad1" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" style="stop-color:#3d2906;stop-opacity:1"/>
+                            <stop offset="100%" style="stop-color:#1a1206;stop-opacity:1"/>
+                        </radialGradient>
+                        <radialGradient id="nodeGrad2" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" style="stop-color:#3d0624;stop-opacity:1"/>
+                            <stop offset="100%" style="stop-color:#1a0612;stop-opacity:1"/>
+                        </radialGradient>
+                        <radialGradient id="nodeGrad3" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" style="stop-color:#1a0d3d;stop-opacity:1"/>
+                            <stop offset="100%" style="stop-color:#0d0620;stop-opacity:1"/>
+                        </radialGradient>
+                        <radialGradient id="selfGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" style="stop-color:#3d2906;stop-opacity:1"/>
+                            <stop offset="60%" style="stop-color:#261806;stop-opacity:1"/>
+                            <stop offset="100%" style="stop-color:#0d0a02;stop-opacity:1"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+
+                <!-- Всплывающая карточка при клике на узел дерева -->
+                <div class="tree-tooltip hidden" id="tree-tooltip">
+                    <button class="tooltip-close" onclick="hideTooltip()">&times;</button>
+                    <div class="tooltip-photo" id="tt-photo">👴</div>
+                    <div class="tooltip-info">
+                        <h3 id="tt-name">Имя</h3>
+                        <span class="tt-years" id="tt-years">годы жизни</span>
+                        <p class="tt-quote" id="tt-quote">«Цитата...»</p>
+                    </div>
+                    <button class="btn btn-primary btn-sm tt-btn" onclick="goToScreen('echo-screen')">
+                        <i class="fa-solid fa-book-open"></i> Открыть архив
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ===== ЭКРАН ЛИЧНОГО ДНЕВНИКА С ИИ ===== -->
+<div id="diary-screen" class="screen hidden">
+    <nav class="main-nav">
+        <div class="nav-logo"><i class="fa-solid fa-hourglass-half"></i><span>Эхо Поколений</span></div>
+        <div class="nav-tabs">
+            <button class="nav-tab" data-screen="home-screen"><i class="fa-solid fa-house-chimney"></i> Главная</button>
+            <button class="nav-tab active" data-screen="diary-screen"><i class="fa-solid fa-book-open"></i> Мой Дневник</button>
+            <button class="nav-tab" data-screen="echo-screen"><i class="fa-solid fa-users"></i> Семейное Эхо</button>
+        </div>
+        <button class="btn-lock" id="btn-lock-app-2"><i class="fa-solid fa-lock"></i></button>
+    </nav>
+
+    <div class="diary-layout">
+        <!-- Левая колонка: форма записи -->
+        <div class="diary-writer">
+            <div class="diary-header">
+                <h2><i class="fa-solid fa-feather-pointed"></i> Новая запись</h2>
+                <span class="diary-date" id="diary-today-date"></span>
+            </div>
+
+            <div class="mood-selector">
+                <span class="mood-label">Ваше настроение:</span>
+                <div class="mood-pills">
+                    <button class="mood-pill" data-mood="happy">😊 Радость</button>
+                    <button class="mood-pill" data-mood="sad">😔 Грусть</button>
+                    <button class="mood-pill active" data-mood="reflective">🤔 Раздумья</button>
+                    <button class="mood-pill" data-mood="anxious">😰 Тревога</button>
+                    <button class="mood-pill" data-mood="grateful">🙏 Благодарность</button>
+                </div>
+            </div>
+
+            <textarea id="diary-textarea" class="diary-textarea" placeholder="Напишите о том, что у вас на душе... ИИ-проводник прочитает ваши мысли и предложит поддержку."></textarea>
+
+            <div class="diary-actions">
+                <div class="diary-char-count"><span id="char-count">0</span> символов</div>
+                <div class="diary-btns">
+                    <button class="btn btn-secondary" id="btn-ai-analyze">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Спросить ИИ
+                    </button>
+                    <button class="btn btn-primary" id="btn-save-entry">
+                        <i class="fa-solid fa-floppy-disk"></i> Сохранить запись
+                    </button>
+                </div>
+            </div>
+
+            <!-- ИИ-диалог -->
+            <div class="ai-chat-box" id="ai-chat-box">
+                <div class="ai-chat-header">
+                    <div class="ai-avatar"><i class="fa-solid fa-brain"></i></div>
+                    <div>
+                        <h4>ИИ-Проводник</h4>
+                        <span>Ваш личный собеседник и терапевт</span>
+                    </div>
+                </div>
+                <div class="ai-messages" id="ai-messages">
+                    <div class="ai-msg ai-msg-bot">
+                        <p>Добро пожаловать. Я здесь, чтобы помочь вам разобраться в ваших мыслях. Расскажите, что вас сейчас занимает?</p>
+                    </div>
+                </div>
+                <div class="ai-input-row">
+                    <input type="text" id="ai-user-input" class="ai-input" placeholder="Задайте вопрос или поделитесь мыслью...">
+                    <button class="btn btn-primary btn-sm" id="btn-ai-send"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правая колонка: список прошлых записей -->
+        <div class="diary-archive">
+            <h3><i class="fa-solid fa-scroll"></i> Мои записи</h3>
+            <div class="diary-entries-list" id="diary-entries-list">
+                <!-- Динамически -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ЭКРАН СЕМЕЙНОГО ЭХА ===== -->
+<div id="echo-screen" class="screen hidden">
+    <nav class="main-nav">
+        <div class="nav-logo"><i class="fa-solid fa-hourglass-half"></i><span>Эхо Поколений</span></div>
+        <div class="nav-tabs">
+            <button class="nav-tab" data-screen="home-screen"><i class="fa-solid fa-house-chimney"></i> Главная</button>
+            <button class="nav-tab" data-screen="diary-screen"><i class="fa-solid fa-book-open"></i> Мой Дневник</button>
+            <button class="nav-tab active" data-screen="echo-screen"><i class="fa-solid fa-users"></i> Семейное Эхо</button>
+        </div>
+        <button class="btn-lock" id="btn-lock-app-3"><i class="fa-solid fa-lock"></i></button>
+    </nav>
+
+    <div class="echo-layout">
+        <div class="echo-header">
+            <h2><i class="fa-solid fa-users"></i> Семейное Эхо</h2>
+            <p>Здесь живут голоса тех, кто был до вас. Прикоснитесь к их историям.</p>
+        </div>
+
+        <!-- Сетка карточек предков -->
+        <div class="ancestors-grid" id="ancestors-grid">
+            <!-- Заполняется через JS -->
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно карточки предка -->
+<div class="modal-backdrop" id="modal-ancestor">
+    <div class="modal-card glass-panel">
+        <button class="modal-close" id="modal-ancestor-close">&times;</button>
+        <div class="ancestor-modal-content" id="ancestor-modal-body">
+            <!-- Динамически -->
+        </div>
+    </div>
+</div>
+
+<!-- Toast уведомления -->
+<div id="toast-container"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
